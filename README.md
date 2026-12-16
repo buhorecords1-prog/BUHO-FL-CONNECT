@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./Add%20official%20project%20banner.png" alt="BÚHO FL CONNECT Community Edition" width="100%">
+</p>
+
 # 🦉 BÚHO FL CONNECT
 
 ### COMMUNITY EDITION · v0.1
