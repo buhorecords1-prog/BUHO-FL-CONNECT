@@ -1,0 +1,48 @@
+BUHO FL CONNECT 2.0 COMMUNITY EDITION - COMANDOS
+===============================
+Copia estas instrucciones en Codex con FL Studio abierto y conectado.
+Usa siempre una copia del proyecto. Cada rutina crea un punto de
+deshacer y comprueba el resultado; si algo no coincide, lo revierte.
+
+AUTO ORGANIZE - numerar y colorear canales
+  "Organiza el Channel Rack numerando y coloreando los canales."
+  "Numera los canales sin cambiar los colores personalizados."
+  Limite: no cambia plugins, niveles ni ruteo.
+
+SMART MIXER PRO - mixer y buses (en AGENTS.md: SMART ROUTING)
+  "Sincroniza los inserts con el Channel Rack y manda la bateria a DRUMS."
+  "Crea un bus DRUMS con Kick, Clap, HiHat y Snare."
+  Limite: solo usa inserts libres; si hay rutas con otro proposito, te pregunta.
+  No mezcla por ti: conserva faders, plugins y niveles.
+
+SMART PLAYLIST PRO - ordenar la Playlist por familias
+  "Guarda una copia y reordena la Playlist por familias."
+  Orden: AUTOMATIONS, MELODIES, BASS/808, DRUMS, FX/TEXTURES, VOCALS/TAGS.
+  Limite: mover pistas completas se hace con el menu de FL (clic derecho >
+  Subir/Bajar); puede requerir tu ayuda en pantalla. Es la rutina mas lenta.
+
+SMART EXPORT - Master y stems a WAV
+  "Exporta el Master y los stems a WAV en una carpeta nueva."
+  Limite: los stems se sacan con "Separar pistas" del dialogo de FL Studio.
+  La rutina respalda y restaura las preferencias de render de FL.
+
+BEAT CHECK - medir tus WAV (requiere FFmpeg instalado; no viene incluido)
+  "Mide los WAV de la ultima exportacion."
+  Da picos, true peak, RMS, LUFS, balance y correlacion.
+  Limite: sin FFmpeg no funciona. Son numeros, no escucha. En fragmentos menores de 3 s no hay
+  LUFS de corto plazo ni LRA.
+
+LISTEN AI - que la IA escuche tu Master
+  "Escucha el Master y describe que se oye."
+  Limite: necesita un modelo de Codex compatible con audio. Si tu cuenta
+  o plan no lo ofrece, usa BEAT CHECK. Con ChatGPT Free: sin comprobar.
+
+LIMITES GENERALES
+  - No carga plugins nuevos ni archivos de audio en el proyecto.
+  - Con una ventana abierta en FL no se pueden hacer cambios: cierrala.
+  - Compatibilidad con ChatGPT Free: pendiente de validacion.
+
+
+MIX ANALYZER
+  "Ejecutá buho_mix_analyzer y abrí el informe de 30 segundos."
+  Sin cambios de mezcla. Puede iniciar y detener el transporte.

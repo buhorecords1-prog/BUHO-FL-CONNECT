@@ -1,0 +1,9 @@
+BUHO FL CONNECT 2.0 COMMUNITY EDITION
+
+1. Extrae toda la carpeta en una ubicacion nueva de Windows x64.
+2. Abre README.md y prepara el puerto virtual BUHO_FL_CONNECT.
+3. Ejecuta 02 - INSTALAR.bat y configura FL MCP en FL Studio.
+4. Con FL abierto, ejecuta 03 - VERIFICAR.bat.
+5. Usa 05 - MIX ANALYZER.bat o pide buho_mix_analyzer en tu cliente MCP.
+
+Conserva el ZIP original para compartir. Los informes locales son privados.

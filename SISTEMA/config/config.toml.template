@@ -1,0 +1,12 @@
+[mcp_servers.buho_fl_connect]
+command = __PY__
+args = ["-X", "utf8", __APP__, "mcp"]
+enabled_tools = ["fl_status", "fl_list", "fl_set", "fl_call", "buho_mix_analyzer"]
+tool_timeout_sec = 180
+
+[mcp_servers.buho_fl_connect.env]
+FL_MCP_PORT = "BUHO_FL_CONNECT"
+FL_MCP_BOX = __BOX__
+FL_MCP_DIR = __DATA__
+FL_MCP_SERVICE = ""
+FL_MCP_PROFILE = "full"

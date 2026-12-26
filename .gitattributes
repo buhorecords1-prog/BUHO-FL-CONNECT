@@ -1,0 +1,5 @@
+* -text
+*.whl binary
+*.exe binary
+*.exe.part* binary
+"Add official project banner.png" export-ignore

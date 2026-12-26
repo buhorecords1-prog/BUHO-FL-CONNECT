@@ -1,90 +1,55 @@
 <p align="center">
-  <img src="./Add%20official%20project%20banner.png" alt="BÚHO FL CONNECT Community Edition" width="100%">
+  <a href="https://github.com/buhorecords1-prog/BUHO-FL-CONNECT/archive/refs/heads/2.0.zip"><img src="./buho-connect-2.0.png" alt="BÚHO FL CONNECT 2.0 con Mix Analyzer" width="660"></a>
 </p>
 
-# 🦉 BÚHO FL CONNECT
+# BÚHO FL CONNECT 2.0 · Community Edition
 
-### COMMUNITY EDITION · v0.1
+## [⬇ Descargar BÚHO FL CONNECT 2.0 para Windows x64](https://github.com/buhorecords1-prog/BUHO-FL-CONNECT/archive/refs/heads/2.0.zip)
 
-**Automatizá tu flujo de trabajo. No tu creatividad.**
+**Un solo ZIP** · [Guía de instalación](./GUIA.md) · [Verificar archivos](./SHA256SUMS.txt)
 
-*Automate your workflow. Not your creativity.*
+Conectá FL Studio con Codex o abrí **Mix Analyzer** con doble clic para revisar los picos de tu mezcla. El análisis local funciona sin cuenta de IA, sin subir la canción y sin API de pago.
 
-![Version](https://img.shields.io/badge/Version-v0.1-00B8C4)
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D4)
-![DAW](https://img.shields.io/badge/DAW-FL%20Studio-FF8800)
-![Status](https://img.shields.io/badge/Status-Pre--release-yellow)
+## Arranque rápido en Windows x64
 
----
+1. Extraé el ZIP completo en una carpeta nueva y con permiso de escritura. Si venís de la v0.1, conservá tu instalación anterior. No muevas la carpeta nueva después de instalar.
+2. Abrí tu cable MIDI virtual y creá el puerto `BUHO_FL_CONNECT`. Si usás [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html), dejalo abierto. El cable se instala por separado. Necesitás FL Studio y Chrome o Edge.
+3. Ejecutá **02 - INSTALAR.bat**. El instalador prepara Python 3.12 x64, las dependencias, el controlador y la configuración local de MCP. Reúne y verifica automáticamente las tres partes del instalador de Python. Si encuentra una configuración distinta, te ofrece respaldarla antes de reemplazarla.
+4. Reiniciá FL Studio. En **F10 → MIDI** activá la entrada `BUHO_FL_CONNECT`, elegí **FL MCP** como controlador y asigná el mismo número de puerto libre a la entrada y a la salida.
+5. Abrí un solo proyecto, cerrá los cuadros de diálogo y ejecutá **03 - VERIFICAR.bat**. Reproducí la parte más cargada y abrí **05 - MIX ANALYZER.bat**.
 
-## 🇦🇷 ¿Qué es BÚHO FL CONNECT?
+Para usar Codex, abrí la carpeta que contiene `02 - INSTALAR.bat` como proyecto, revisá y habilitá su configuración MCP local y reiniciá la sesión. Elegí una sola vía de análisis por vez.
 
-BÚHO FL CONNECT es un proyecto de Búho Records que busca conectar la inteligencia artificial con FL Studio para transformar la manera en que los productores musicales interactúan con su DAW.
+## Prompt del Reel
 
-Nace de una necesidad real: dedicar menos tiempo a las tareas repetitivas y más tiempo a crear música.
+```text
+Usá buho_mix_analyzer para analizar los picos de mi mezcla durante 30 segundos.
+Abrí el informe interactivo y explicame qué canales revisar y por qué.
+No modifiques ni guardes mi proyecto.
+```
 
-### ¿Qué buscamos automatizar?
+## Cómo leer el informe
 
-- Organización del mixer.
-- Renombrado y coloreado de canales.
-- Procesos repetitivos de producción.
-- Exportación de stems.
-- Interacción mediante instrucciones en lenguaje natural.
+El analizador consulta los medidores durante 30 segundos. Después genera un panel HTML interactivo, dos PNG, los datos JSON y un diagnóstico TXT en una carpeta nueva dentro de `Informes`. Si el transporte estaba detenido, inicia la reproducción y pide detenerla al terminar. La posición puede cambiar.
 
-## Nuestra filosofía
+- **Master** muestra el mayor pico observado en ambos canales. Los picos de los inserts son estimaciones.
+- **Aviso** desde −3 dBFS. Es una referencia configurable. Una alerta por sí sola no implica distorsión.
+- **Alcance** limitado al pasaje medido. La lectura de picos no mide LUFS, True Peak ni balance tonal. No graba audio ni ajusta la mezcla.
 
-La inteligencia artificial no viene a reemplazar al productor musical.
+La captura se procesa en tu PC. Los informes incluyen datos del proyecto. Si usás un cliente de IA, puede enviar los resultados de la herramienta a su proveedor. Para mantener todo en tu equipo, usá el lanzador local.
 
-Viene a potenciar sus capacidades, optimizar su tiempo y ampliar sus posibilidades creativas.
+## Más herramientas
 
-Creado por un productor musical, para productores musicales.
+La carpeta incluye comandos para organizar el Channel Rack, armar buses, ordenar la Playlist y exportar stems. Usá copias para editar proyectos. Beat Check requiere FFmpeg y ffprobe externos. Listen AI requiere un modelo con entrada de audio. La compatibilidad directa con ChatGPT Free está pendiente de validación.
 
-## 📦 Community Edition
+Consultá `01 - LEER PRIMERO.txt`, `04 - COMANDOS BUHO.txt` y la [guía completa](./GUIA.md). Para informar un problema, [abrí un issue](https://github.com/buhorecords1-prog/BUHO-FL-CONNECT/issues) con tu versión de Windows, FL Studio y el paso que falló. Omití rutas personales, proyectos y configuraciones privadas.
 
-Esta edición está pensada para compartir tecnología, conocimiento y nuevas posibilidades con la comunidad de producción musical.
+## English
 
-La descarga, documentación de instalación, requisitos, compatibilidad y créditos estarán disponibles con el lanzamiento oficial.
+**Búho FL Connect 2.0** connects FL Studio to Codex and includes a standalone peak analyzer for Windows x64. Extract the full package to a fresh folder, create the virtual MIDI port `BUHO_FL_CONNECT`, run **02 - INSTALAR.bat** and restart FL Studio. In MIDI settings, select **FL MCP** for the enabled input and match the input and output port numbers. Run **03 - VERIFICAR.bat**, play your session and open **05 - MIX ANALYZER.bat**. Chrome or Edge is required. The local analyzer measures peaks for 30 seconds without uploading audio. Insert levels are estimates.
 
----
+## Créditos y soporte
 
-## 🇺🇸 What is BÚHO FL CONNECT?
+Código propio de Búho Records bajo MIT. Incluye [FL-MCP](https://github.com/Rtur2003/FL-MCP) 0.6.0 de Hasan Arthur Altuntas, bajo MIT. Consultá `LICENSE` y `SISTEMA/licencias` en el paquete. Los componentes de terceros conservan sus respectivas licencias. Proyecto independiente de Image-Line y OpenAI.
 
-BÚHO FL CONNECT is a project by Búho Records designed to bridge artificial intelligence and FL Studio.
-
-Its mission is to help music producers spend less time on repetitive tasks and more time creating music.
-
-### Project goals
-
-- Mixer organization.
-- Channel naming and coloring.
-- Workflow automation.
-- Stem export automation.
-- Natural language interaction.
-
-### Our philosophy
-
-Artificial intelligence should empower creativity, not replace it.
-
-Built by a music producer, for music producers.
-
----
-
-## 🚀 Release status
-
-Community Edition v0.1 — Preparing for release.
-
-Installation instructions, compatibility information,
-third-party credits and licensing are pending final review.
-
-## 🌐 Búho Records
-
-- Instagram: [@buhorecords1](https://www.instagram.com/buhorecords1/)
-- Contact: buhorecords1@gmail.com
-
----
-
-**BÚHO RECORDS**
-
-*Inmortalizamos tus emociones.*
-
-Music · Technology · Creativity
+[Instagram de Búho Records](https://www.instagram.com/buhorecords1/) · [Versión anterior v0.1.0](https://github.com/buhorecords1-prog/BUHO-FL-CONNECT/releases/tag/v0.1.0) · buhorecords1@gmail.com

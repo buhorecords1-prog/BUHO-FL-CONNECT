@@ -1,0 +1,59 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BÚHO CONNECT 2.0 · MIX ANALYZER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090c0f;color:#edf5f6;font:15px "Segoe UI",sans-serif}main{max-width:1920px;margin:auto}canvas{display:block;width:100%;cursor:pointer}nav,section{margin:10px 2%;background:#13191e;padding:14px;border-radius:12px;border:1px solid #293339}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select,input,summary{background:#1c262c;border:1px solid #36434a;padding:9px;color:white;border-radius:6px;font:inherit;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#00ffd5}button:last-child{color:#00ffd5;margin-left:auto}input[type=number]{width:77px}input[type=color]{padding:1px;vertical-align:middle}label{display:inline-block;margin:4px}section{line-height:1.65;overflow-wrap:anywhere}h2,b{color:#00ffd5}#detail{white-space:pre-wrap}#pick{width:235px}small{color:#afbdc5}details{margin:12px 2%}
+</style><main><canvas id="view" aria-label="Informe histórico de picos. Selección accesible en la lista inferior."></canvas>
+<nav><button id="mode">Vista detallada</button><select id="pick" aria-label="Seleccionar canal"></select><select id="sort" aria-label="Orden"><option>Por pico</option><option>Por insert</option></select><label><input type="checkbox" id="filter"> Solo alertas</label><button id="prev">Anterior</button><span id="page"></span><button id="next">Siguiente</button><button id="save">Descargar PNG</button></nav>
+<details><summary>Umbrales y colores</summary><label>Aviso desde <input id="warn" type="number" min="-59" max="0" step=".1" value="-3"> dBFS</label><label>Crítico sobre <input id="crit" type="number" min="-59" max="0" step=".1" value="0"> dBFS</label><span id="colors"></span><button id="reset">Restablecer</button></details>
+<section><h2 id="name"></h2><div id="detail"></div></section><section id="notes"></section></main>
+<script>
+const D=__DATA__, $=id=>document.getElementById(id), T=D.tracks,F=D.frames, N=T.length, A='#00FFD5',W='#f1f6f7',M='#a0b1bb',L='#2a353d',defaults=['#48eab1','#ffca60','#ff606f','#74828d'];
+let pal=defaults.slice(),sel=0,pg=0,detail=false,hits=[],pages,shown,limit=12;
+const db=x=>x>0?20*Math.log10(x):-Infinity,fmt=v=>isFinite(v)?(v>0?'+':'')+v.toFixed(2):'—',num=i=>String(i).padStart(2,'0'),pct=v=>Math.round(v*100)+'%',av=()=>+$('warn').value,cr=()=>+$('crit').value,level=v=>!isFinite(v)?3:v>cr()?2:v>=av()?1:0,color=v=>pal[level(v)],alerta=t=>[1,2].includes(level(t.peak)),id=t=>num(t.i)+'  '+t.name;
+for(let t of T){
+ t.hist=F.filter(f=>t.i>=f.offset&&t.i<f.offset+f.p.length).map(f=>[f.t,db(t.i===0&&f.m!=null?f.m:Math.expm1(3.74*f.p[t.i-f.offset])/Math.expm1(3.74))])
+ t.peak=t.hist.reduce((a,b)=>Math.max(a,b[1]),-Infinity);t.at=t.hist.find(x=>x[1]===t.peak)?.[0];t.over=t.hist.filter(x=>x[1]>0).length
+ $('pick').add(new Option(id(t),t.i))
+}
+let rank=T.slice().sort((a,b)=>b.peak-a.peak||a.i-b.i),master=T[0].peak,active=T.filter(t=>isFinite(t.peak)).length,rate=(F.length/D.duration).toFixed(1),date=D.date.slice(0,10).split('-').reverse().join('/')+'  '+D.date.slice(11,16),span=D.start.pos+' → '+D.end.pos,back=parseInt(D.end.pos)<parseInt(D.start.pos);
+const nameOf=i=>T[i]?id(T[i]):String(i),incoming=t=>T.filter(s=>s.routes.some(r=>r[0]===t.i)),chain=t=>t.plugins.map(([s,n])=>num(s+1)+' '+n).join(' → ')||'Sin plugins registrados';
+function advice(t){
+ let s=[],fx=t.fx.toLowerCase()
+ if(!isFinite(t.peak))return 'Sin señal observada. Medí otra sección antes de ajustar el nivel.'+(t.mute?' Revisá si el silencio es intencional.':'')
+ if(t.peak>0)s.push(t.i?'Pico interno positivo. Revisá la entrada del siguiente procesador y el bus receptor.':'Salida sobre cero. Reducí la ganancia previa al último procesador y verificá el render.')
+ else if(alerta(t))s.push('Dentro del umbral de aviso. Revisá el margen en la sección más cargada.')
+ if(!t.i){
+ if(fx.includes('soundid'))s.push('Confirmá que SoundID quede fuera de la exportación si se usa para calibrar la escucha.')
+ if(isFinite(master)&&master>-3)s.push('Para dejar 3 dB de margen en este pasaje, probá una atenuación lineal final de '+(3+master).toFixed(2)+' dB y volvé a medir.')
+ }
+ if(fx.includes('pro-l')&&fx.includes('standardclip'))s.push('Compará Pro-L 2 y StandardCLIP por separado, a igual nivel. Revisá cuánto limita cada etapa.')
+ if((fx.match(/soft clipper/g)||[]).length>1)s.push('Compará los dos Soft Clippers por separado y juntos a igual volumen. Verificá si ambos aportan el efecto buscado.')
+ if(t.routes.some(r=>r[1]===0))s.push('Comprobá si los envíos a nivel cero se usan como sidechain. No los subas sin verificar el destino.')
+ if(fx.includes('ott'))s.push('Igualá el volumen antes y después de OTT y controlá el pico que recibe el siguiente bus.')
+ if(fx.includes('mv2'))s.push('Revisá la salida de MV2 antes de las ecualizaciones y compará con bypass a igual nivel.')
+ if(fx.includes('rbass'))s.push('Medí la salida de RBass antes del limitador y revisá su reducción al coincidir con el kick.')
+ if(t.db>0)s.push('Fader por encima de unidad. Verificá el nivel de entrada al destino.')
+ return s.join(' ')||'Sin alerta de pico. Conservá el nivel y verificá la suma en '+(t.routes.map(r=>nameOf(r[0])).join(', ')||'la salida')+' durante el tramo más intenso.'
+}
+function info(t){
+ let src=D.rack.filter(r=>r.fx===t.i).map(r=>r.name)
+ return [id(t)+'   |   '+(isFinite(t.peak)?fmt(t.peak)+' dBFS'+(t.i?' estimados':'')+' a los '+t.at.toFixed(3)+' s':'Sin señal registrada')+'   |   '+t.over+' lecturas sobre 0 de '+t.hist.length,
+ 'Fader '+fmt(t.db)+' dB   ·   Paneo '+(t.pan?pct(Math.abs(t.pan))+(t.pan<0?' izquierda':' derecha'):'central')+'   ·   '+(t.mute?'Silenciado':t.enabled?'Habilitado':'Deshabilitado')+(t.solo?' · Solo':''),
+ 'Cadena '+(t.fxEnabled?'habilitada':'deshabilitada')+'  |  '+chain(t),
+ 'Rack asignado  |  '+(src.join(', ')||'Sin asignación directa'),
+ 'Entradas del mezclador  |  '+(incoming(t).map(id).join(', ')||'Ninguna observada'),
+ 'Destinos  |  '+(t.routes.map(([i,v])=>nameOf(i)+' ['+v+']').join(', ')||(t.i?'Sin envíos detectados':'Salida Master')),
+ 'Recomendación  |  '+advice(t)].join('\n')
+}
+const notes=[
+ 'Medición de '+D.duration+' s · '+F.length+' consultas a Búho FL Connect · '+rate+' consultas/s · '+D.status.bpm+' BPM · '+span+'. '+(back?'El transporte retrocedió. Puede haber material repetido.':'El historial usa tiempo transcurrido.'),
+ active+' pistas con señal y '+(N-active)+' sin señal entre '+N+' pistas del mezclador, incluido el Master. Los '+D.rack.length+' canales del rack no disponen aquí de picos independientes. La ausencia de señal no demuestra que una pista esté vacía.',
+ 'Master medido con getLastPeakVol, máximo lineal de ambos lados convertido con 20 log10. Inserts estimados con la curva de Búho, 20 log10[expm1(3,74 × medidor) / expm1(3,74)]. Calibración de FL 25, sin validar en esta versión. Los decimales indican redondeo, no precisión garantizada.',
+ 'Los sondeos pueden omitir transitorios. Un pico positivo interno en coma flotante no demuestra recorte. Una salida sobre cero indica riesgo al convertir a escala fija. No se midieron True Peak, LUFS, fase, espectro, distorsión ni calidad sonora.',
+ 'Faders, paneo, cadenas y rutas son una instantánea previa. Los niveles de envío están en unidades de FL. El orden de plugins no confirma bypass individual, ajustes ni reducción de ganancia. Las recomendaciones son comprobaciones propuestas. No se aplicaron cambios.'
+];
+function priorities(){
+ let q=rank.filter(alerta);for(let t of [T[0],...rank.filter(t=>/StandardCLIP|soft clipper.*soft clipper/i.test(t.fx)),...rank])if(!q.includes(t)&&isFinite(t.peak))q.push(t);return q
+}
+function report(){return ['BÚHO CONNECT 2.0   /   MIX ANALYZER',D.project,date,D.status.fl,'Master '+fmt(master)+' dBFS   |   Margen '+fmt(-master)+' dB','Aviso desde '+av()+' dBFS · Crítico por encima de '+cr()+' dBFS · '+T.filter(alerta).length+(T.filter(alerta).length===1?' alerta · ':' alertas · ')+T.filter(t=>t.peak>0).length+' sobre cero',...notes,'PRIORIDADES DE REVISIÓN',...priorities().slice(0,4).map(t=>id(t)+' — '+advice(t)),'DETALLE POR PISTA',...T.map(info),'RACK · DESTINO',...D.rack.map(r=>num(r.i)+' '+r.name+' → '+nameOf(r.fx)+(r.mute?' · silenciado':''))].join('\n\n')}
+$('notes').innerText=notes.join('\n\n')
+

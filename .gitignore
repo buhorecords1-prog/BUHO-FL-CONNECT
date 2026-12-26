@@ -1,0 +1,14 @@
+/.codex/
+/SISTEMA/.venv/
+/SISTEMA/.fl-mcp/
+/Informes/
+__pycache__/
+*.bak*
+*.flp
+*.wav
+.env*
+*.log
+*.pyc
+/TEST_EXPORT/
+/SISTEMA/DEPENDENCIAS/python/*.exe
+/SISTEMA/DEPENDENCIAS/python/*.tmp

@@ -1,0 +1,36 @@
+BUHO FL CONNECT 2.0 COMMUNITY EDITION - Atribuciones / Attributions
+=============================================================
+
+PROPIO / OWN WORK
+- Contribuciones de BUHO RECORDS: licencia MIT, ver LICENSE en la raiz.
+
+TERCEROS INCLUIDOS / BUNDLED THIRD-PARTY (SISTEMA/DEPENDENCIAS)
+- FL-MCP 0.6.0, (c) Hasan Arthur Altuntas, MIT. Sin modificaciones.
+  https://github.com/Rtur2003/FL-MCP  commit 6ff7b1c7658881e5b43b70d278d69126778e8c6e
+  Codigo en DEPENDENCIAS/wheels/fl_mcp-0.6.0-py3-none-any.whl; controlador en DEPENDENCIAS/controlador.
+  Licencia y avisos: FL-MCP_LICENSE_MIT.txt, FL-MCP_NOTICE.txt.
+  Recursos incluidos en FL-MCP (src/fl_mcp/assets):
+  * Fuente Inter, (c) 2016 The Inter Project Authors, SIL OFL 1.1 -> Inter_OFL-1.1.txt
+  * Fuente JetBrains Mono, (c) 2020 The JetBrains Mono Project Authors, SIL OFL 1.1
+    -> JetBrainsMono_OFL-1.1.txt
+  * Iconos Lucide, (c) Lucide Icons and Contributors, ISC -> Lucide_ISC.txt
+    (textos obtenidos de los repositorios oficiales rsms/inter, JetBrains/JetBrainsMono
+    y lucide-icons/lucide)
+- Python 3.12.10, (c) Python Software Foundation, PSF License Version 2.
+  Instalador oficial firmado: https://www.python.org/downloads/release/python-31210/
+  Licencia completa con avisos de componentes: Python-3.12.10_LICENSE.txt
+- 33 paquetes Python (wheels) en DEPENDENCIAS/wheels: MIT, MIT-0, BSD, Apache-2.0,
+  PSF, ISC. Cada wheel incluye su texto de licencia. Lista: DEPENDENCIAS/LICENCIAS_PYTHON.txt
+
+NO INCLUIDOS / NOT BUNDLED
+- FFmpeg / ffprobe: no se redistribuyen. El usuario los descarga de
+  https://ffmpeg.org/download.html (opcional, solo BEAT CHECK).
+- loopMIDI (c) Tobias Erichsen. Terminos oficiales (tobias-erichsen.de/software.html):
+  gratuito solo para uso privado y no comercial; no puede distribuirse por ningun
+  medio sin consentimiento previo por escrito del autor; para uso comercial hay que
+  contactar al autor. Se descarga de https://www.tobias-erichsen.de/software/loopmidi.html
+- FL Studio (Image-Line) y Codex/ChatGPT (OpenAI): software de terceros con sus propias
+  licencias y cuentas; no se redistribuyen.
+
+FL Studio es marca de Image-Line. Codex y ChatGPT son marcas de OpenAI.
+Este proyecto no esta afiliado ni avalado por Image-Line ni por OpenAI.
