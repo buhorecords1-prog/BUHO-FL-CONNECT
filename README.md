@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://github.com/buhorecords1-prog/BUHO-FL-CONNECT/archive/refs/heads/2.0.zip"><img src="./buho-connect-2.0.png" alt="BÚHO FL CONNECT 2.0 con Mix Analyzer" width="660"></a>
+  <a href="https://github.com/buhorecords1-prog/BUHO-FL-CONNECT/releases/download/v2.0.0/BUHO_FL_CONNECT_2.0_Windows_x64.zip"><img src="./buho-connect-2.0.png" alt="BÚHO FL CONNECT 2.0 con Mix Analyzer" width="660"></a>
 </p>
 
 # BÚHO FL CONNECT 2.0 · Community Edition
 
-## [⬇ Descargar BÚHO FL CONNECT 2.0 para Windows x64](https://github.com/buhorecords1-prog/BUHO-FL-CONNECT/archive/refs/heads/2.0.zip)
+## [⬇ Descargar BÚHO FL CONNECT 2.0 para Windows x64](https://github.com/buhorecords1-prog/BUHO-FL-CONNECT/releases/download/v2.0.0/BUHO_FL_CONNECT_2.0_Windows_x64.zip)
 
 **Un solo ZIP** · [Guía de instalación](./GUIA.md) · [Verificar archivos](./SHA256SUMS.txt)
 
