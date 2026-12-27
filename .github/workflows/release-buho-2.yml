@@ -1,0 +1,25 @@
+name: Publicar Búho Connect 2.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-buho-2.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '2.0'
+          persist-credentials: false
+      - name: Empaquetar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          file=BUHO_FL_CONNECT_2.0_Windows_x64.zip
+          git archive --format=zip --prefix=BUHO_FL_CONNECT_2.0/ -o "$file" HEAD
+          unzip -tq "$file"
+          gh release create v2.0.0 "$file" --target "$sha" --title "🦉 BÚHO FL CONNECT 2.0 · Community Edition" --notes "Windows x64 · Incluye Mix Analyzer. Descargá BUHO_FL_CONNECT_2.0_Windows_x64.zip, extraé la carpeta completa y abrí 01 - LEER PRIMERO.txt." --latest
